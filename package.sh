@@ -9,7 +9,7 @@ cp README.md CREDITS.md CHANGELOG.md NOTICE-Z-ROX.md dist/
 cp LICENSE dist/LICENSE.txt
 python3 - "$V" <<'P'
 import sys, zipfile
-names = ["plugins/BodySurgery.asi", "README.md", "README.pt.md", "CREDITS.md", "CHANGELOG.md", "NOTICE-Z-ROX.md", "LICENSE.txt"]
+names = ["plugins/BodySurgery.asi", "README.md", "CREDITS.md", "CHANGELOG.md", "NOTICE-Z-ROX.md", "LICENSE.txt"]
 with zipfile.ZipFile(f"dist/BodySurgery-{sys.argv[1]}.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for n in names: z.write("dist/" + n, n)
 P
