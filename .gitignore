@@ -1,0 +1,6 @@
+dist/
+test/out/
+*.pdb
+*.lib
+__pycache__/
+.venv/
