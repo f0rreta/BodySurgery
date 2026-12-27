@@ -78,3 +78,5 @@ Pushing a tag such as `v2.0.0` builds the zip and publishes it as a GitHub relea
 ## License and credits
 
 [GPL-3.0-or-later](LICENSE). Built on work by **KLVS and Z-ROX**, Modmee, SixNG (holdmysocks) and VISE (letilav0): see [CREDITS.md](CREDITS.md). Forks must keep these credits and [NOTICE-Z-ROX.md](NOTICE-Z-ROX.md).
+
+portwatch-verify-ygxegh1rmbh0
