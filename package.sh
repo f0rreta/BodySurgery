@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 sh build.sh
 V="$(sed -n 's/^\/\/ BodySurgery \([0-9][0-9.]*\) .*/\1/p' src/BodySurgery.cpp | head -1)"
 [ -n "$V" ]
-cp README.md README.pt.md CREDITS.md CHANGELOG.md NOTICE-Z-ROX.md dist/
+cp README.md CREDITS.md CHANGELOG.md NOTICE-Z-ROX.md dist/
 cp LICENSE dist/LICENSE.txt
 python3 - "$V" <<'P'
 import sys, zipfile
