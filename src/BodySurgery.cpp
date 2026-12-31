@@ -71,6 +71,8 @@ struct Body {
 constexpr uint32_t BODY_MAGIC = 0x32475342;
 Body g_body_local;
 Body* g_body = &g_body_local;
+float g_last_ours[2][NI];
+bool g_has_ours[2][NI];
 
 const vise_host_api_v1* g_host = nullptr;
 vise_handle_t g_tick{};
@@ -434,8 +436,14 @@ void step(uint64_t t) {
         for (int i = 0; i < NI; ++i) {
             Input& in = b.in[i];
             const bool ours = same_ped && in.written && g_seen[i].here && absf(now[i] - in.ours) <= SAME;
-            if (!(ours && same_who)) in.base = ours ? (b.has_known[who] ? b.known[who][i] : 0.f) : now[i];
-            in.written = ours;  // ainda esta la o nosso (ou o da outra personagem): sera corrigido abaixo
+            const bool saved_ours = !ours && !same_who && g_seen[i].here && b.has_known[who] && g_has_ours[who][i] && absf(now[i] - g_last_ours[who][i]) <= 0.01f;
+            if (saved_ours) {
+                in.base = b.known[who][i];
+                in.written = 1;
+            } else {
+                if (!(ours && same_who)) in.base = ours ? (b.has_known[who] ? b.known[who][i] : 0.f) : now[i];
+                in.written = ours;  // ainda esta la o nosso (ou o da outra personagem): sera corrigido abaixo
+            }
             in.ours = now[i];
             g_seen[i].last = now[i], g_seen[i].n = 0, g_seen[i].gave_up = false;
         }
@@ -447,7 +455,7 @@ void step(uint64_t t) {
     for (int i = 0; i < NI; ++i) {
         Input& in = b.in[i];
         Seen& s = g_seen[i];
-        if (!s.here) { in.written = 0; continue; }
+        if (!s.here) { in.written = 0; g_has_ours[who][i] = false; continue; }
         const float add = share(who, i);
         const bool still = absf(now[i] - s.last) <= SAME;
         s.last = now[i];
@@ -457,19 +465,19 @@ void step(uint64_t t) {
             if (!still) { if (add != 0) g_next = t + EVERY_MS; continue; }  // ainda a mexer: espera que pare
             in.base = now[i];
         }
-        if (add == 0 && !in.written) { b.known[who][i] = in.base; continue; }  // do jogo
+        if (add == 0 && !in.written) { b.known[who][i] = in.base; g_has_ours[who][i] = false; continue; }  // do jogo
         b.known[who][i] = in.base;
         const float want = add == 0 ? in.base : clampf(in.base + add, CTL_MIN, CTL_MAX);
         const bool equal = s.has && absf(now[i] - want) <= SAME;
         if (add != 0) ++active;
-        if (equal && !g_force) { in.ours = want; in.written = add != 0; continue; }
-        if (s.gave_up) { ++lost; continue; }
+        if (equal && !g_force) { in.ours = want; in.written = add != 0; g_has_ours[who][i] = (add != 0); g_last_ours[who][i] = want; continue; }
+        if (s.gave_up) { g_has_ours[who][i] = false; ++lost; continue; }
         if (in.written && !is_ours && !g_force) {  // o jogo repos o valor dele
             if (!s.n || t - s.since > FIGHT_MS) s.n = 0, s.since = t;
             if (++s.n > FIGHT_MAX) { s.gave_up = true; ++lost; continue; }
         }
         put(store, input_id(i), want);
-        in.ours = want, in.written = 1, s.last = want;
+        in.ours = want, in.written = 1, s.last = want; g_has_ours[who][i] = (add != 0); g_last_ours[who][i] = want;
         ++wrote;
     }
     b.has_known[who] = 1;
