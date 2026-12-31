@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// BodySurgery 2.0.0 - editor de corpo leve para o VISE (GTA VI 1.0.2.1, historia, offline). Antes: Corpo Leve.
+// BodySurgery 2.0.1 - editor de corpo leve para o VISE (GTA VI 1.0.2.1, historia, offline). Antes: Corpo Leve.
 //
 // Derivado do Modmee Character Editor 0.43.4 (GPL-3.0), sem painel proprio. Mudado em 27-12-2026. Os controlos
 // do corpo, as cadeias de memoria e os enderecos sao trabalho de KLVS and Z-ROX. Os nomes dos controlos vem do
@@ -160,7 +160,7 @@ int ini_int(const wchar_t* file, const wchar_t* sec, const wchar_t* key, int def
 }
 bool save() {  // ficheiro novo ao lado e troca no fim: um corte a meio nao estraga o que la estava
     static Text<8192> t; t.n = 0;
-    t << "; BodySurgery 2.0.0 - body sliders: hundredths added to the game's own body (47 = +0.47)\r\n[Mod]\r\nenabled=" << int(g_on) << "\r\n";
+    t << "; BodySurgery 2.0.1 - body sliders: hundredths added to the game's own body (47 = +0.47)\r\n[Mod]\r\nenabled=" << int(g_on) << "\r\n";
     for (int w = 0; w < 2; ++w) {
         t << "\r\n[" << NAME[w] << "]\r\n";
         for (int r = 0; r < NR; ++r) t << ROWS[r].key << "=" << g_applied[w][r] << "\r\n";
@@ -579,7 +579,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info) {
     if (!host || !info || host->abi_major != 1 || host->size < offsetof(vise_host_api_v1, target_image) + sizeof(void*)) return VISE_ERR_ABI_MISMATCH;
     if (g_host) return VISE_ERR_ALREADY_REGISTERED;
     auto view = [](const char* s) { return vise_str_view_t{s, len(s)}; };
-    *info = vise_plugin_info_v1{sizeof(vise_plugin_info_v1), 1, 2, view("BodySurgery"), view("2.0.0"), view("BodySurgery (from Modmee; KLVS and Z-ROX)")};
+    *info = vise_plugin_info_v1{sizeof(vise_plugin_info_v1), 1, 2, view("BodySurgery"), view("2.0.1"), view("BodySurgery (from Modmee; KLVS and Z-ROX)")};
     g_host = host;
     g_start = g_calm_from = GetTickCount64();
     DWORD n = GetModuleFileNameW(g_self, g_dir, MAX_PATH);

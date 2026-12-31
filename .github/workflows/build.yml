@@ -18,8 +18,8 @@ jobs:
       - run: sh package.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: BodySurgery
-          path: dist/BodySurgery-*.zip
+          name: BodySurgery.2.0.1
+          path: dist/BodySurgery.2.0.1.zip
           if-no-files-found: error
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -30,8 +30,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: BodySurgery
-      - run: gh release create "$TAG" BodySurgery-*.zip --repo "$REPO" --title "BodySurgery $TAG" --generate-notes
+          name: BodySurgery.2.0.1
+      - run: gh release create "$TAG" BodySurgery.2.0.1.zip --repo "$REPO" --title "BodySurgery $TAG" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
