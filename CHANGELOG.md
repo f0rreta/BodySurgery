@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 - 2026-12-31
+
+- Keeps each character's saved body base when switching between characters
+
 ## 2.0.0 - 2026-12-27
 
 - Renamed from Corpo Leve to BodySurgery, with the menu in English

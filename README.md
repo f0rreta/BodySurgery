@@ -1,6 +1,6 @@
 <img width="1024" height="600" alt="bodysurgery" src="https://github.com/user-attachments/assets/d2096a9c-3f75-4ccd-ac92-a5772020a6a1" />
 
-# BodySurgery 2.0.0
+# BodySurgery 2.0.1
 
 A lightweight body editor running on [VISE](https://github.com/letilav0/VISE).
 It covers most of the Body category of the [Modmee Character Editor](https://github.com/Modmee/modmee-character-editor), without a window of its own: everything is in the VISE menu.
@@ -59,7 +59,7 @@ Needs Python 3 and a POSIX shell (Linux, macOS, WSL or Git Bash with `python3`).
 ```sh
 pip install -r requirements.txt   # the Zig compiler
 sh build.sh                       # dist/plugins/BodySurgery.asi
-sh package.sh                     # dist/BodySurgery-<version>.zip
+sh package.sh                     # dist/BodySurgery.2.0.1.zip
 sh test/run.sh                    # after build.sh; needs Wine
 ```
 
@@ -73,7 +73,7 @@ The test loads the real plugin into a simulated game and menu. It does not repla
 | `src/bones.inc` | Bone table |
 | `sdk/` | VISE headers (MIT) |
 
-Pushing a tag such as `v2.0.0` builds the zip and publishes it as a GitHub release.
+Pushing a tag such as `v2.0.1` builds the zip and publishes it as a GitHub release.
 
 ## License and credits
 
